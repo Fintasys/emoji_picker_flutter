@@ -97,13 +97,12 @@ enum ButtonMode {
 typedef OnEmojiSelected = void Function(Category? category, Emoji emoji);
 
 /// Callback from emoji cell to show a skin tone selection overlay
-typedef OnSkinToneDialogRequested =
-    void Function(
-      Offset emojiBoxPosition,
-      Emoji emoji,
-      double emojiSize,
-      CategoryEmoji? categoryEmoji,
-    );
+typedef OnSkinToneDialogRequested = void Function(
+  Offset emojiBoxPosition,
+  Emoji emoji,
+  double emojiSize,
+  CategoryEmoji? categoryEmoji,
+);
 
 /// Callback function for backspace button
 typedef OnBackspacePressed = void Function();
@@ -502,9 +501,8 @@ class EmojiPickerState extends State<EmojiPicker> {
   Widget _wrapScrollBehaviorForPlatforms(Widget child) {
     return !kIsWeb && Platform.isLinux
         ? ScrollConfiguration(
-            behavior: ScrollConfiguration.of(
-              context,
-            ).copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             child: child,
           )
         : child;
