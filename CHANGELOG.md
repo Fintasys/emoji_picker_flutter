@@ -6,6 +6,7 @@
   - In debug builds, a message is printed when `Config.locale` is not English but the default English-only `emojiSet` is used.
   - Setting `emojiSet` to `null` now falls back to `emojiSetEnglish`.
 - Add optional English keyword matching alongside the selected locale; search always uses the current emoji dataset after locale/custom-set changes.
+- **Breaking:** Bump minimum Flutter version to `3.47.0` (Dart `3.13.0`). The `material_ui` and `cupertino_ui` dependencies require it; older Flutter versions previously failed during `flutter pub get` with a dependency resolution error instead of a clear SDK constraint.
 
 ## 4.5.4
 
