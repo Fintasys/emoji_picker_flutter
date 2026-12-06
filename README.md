@@ -366,6 +366,7 @@ English keywords can optionally be searched alongside the selected locale:
 ```dart
 Config(
   locale: const Locale('de'),
+  emojiSet: getEmojiSetFromAllLocales, // or your own function returning emojiSetGerman
   searchViewConfig: const SearchViewConfig(includeEnglishKeywords: true),
 )
 ```

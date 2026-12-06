@@ -41,8 +41,11 @@ class Config {
   /// If set to null, [emojiSetEnglish] is used.
   final List<CategoryEmoji> Function(Locale locale)? emojiSet;
 
-  /// Locale to choose the fitting language for the emoji set
-  /// This will affect the emoji search results
+  /// Locale passed to [emojiSet] to choose the language of the emoji set,
+  /// which affects the emoji search results.
+  ///
+  /// Has no effect with the default [getEnglishEmojiSet]. Pass
+  /// [getEmojiSetFromAllLocales] or your own function to use it.
   final Locale locale;
 
   /// Custom emoji text style to apply to emoji characters in the grid
