@@ -1,4 +1,4 @@
-import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart';
+import 'package:emoji_picker_flutter/locales/emoji_set_en.dart';
 import 'package:emoji_picker_flutter/src/category_view/category_emoji.dart';
 import 'package:emoji_picker_flutter/src/category_view/recent_tab_behavior.dart';
 import 'package:emoji_picker_flutter/src/config.dart';
@@ -444,8 +444,7 @@ class EmojiPickerState extends State<EmojiPicker> {
       _categoryEmoji.add(CategoryEmoji(Category.RECENT, recentEmojiMap));
     }
     final data =
-        widget.config.emojiSet?.call(widget.config.locale) ??
-        getDefaultEmojiLocale(widget.config.locale);
+        widget.config.emojiSet?.call(widget.config.locale) ?? emojiSetEnglish;
     if (widget.config.checkPlatformCompatibility) {
       final futureOrCategories = _emojiPickerInternalUtils.filterUnsupported(
         data,

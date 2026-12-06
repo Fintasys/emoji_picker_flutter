@@ -1,7 +1,19 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Default method for locale selection
+/// Default value of [Config.emojiSet]: always returns [emojiSetEnglish].
+///
+/// Only the English set is referenced, so the other bundled locales are
+/// tree-shaken from release builds unless the app uses them elsewhere.
+List<CategoryEmoji> getEnglishEmojiLocale(Locale locale) => emojiSetEnglish;
+
+/// Returns the emoji set matching [locale] from all locales bundled with the
+/// package, falling back to English.
+///
+/// Pass it as [Config.emojiSet] to opt in to automatic localization. This
+/// references every bundled locale, so all of them are compiled into the app.
+/// To ship only the languages you need, write a similar function that returns
+/// just those sets.
 List<CategoryEmoji> getDefaultEmojiLocale(Locale locale) {
   switch (locale.languageCode) {
     case 'de':

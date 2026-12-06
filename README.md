@@ -93,7 +93,7 @@ All examples can be found [here](https://github.com/Fintasys/emoji_picker_flutte
 | height                     | Height of Emoji Picker (set to `null` to make widget unconstrained)                                                                             | 256                           |
 | viewOrderConfig            | The exact order in which category view, emoji view and bottom bar appear                                                                        | const ViewOrderConfig()       |
 | checkPlatformCompatibility | Whether to filter out glyphs that platform cannot render with the default font (Android).                                                       | true                          |
-| emojiSet                   | Custom emoji set, can be built based on `defaultEmojiSet` provided by the library.                                                              | null                          |
+| emojiSet                   | Function returning the emoji set for `locale`. Use `getDefaultEmojiLocale` for all bundled languages (see Localization).                        | getEnglishEmojiLocale         |
 | emojiTextStyle             | Text style to apply to individual emoji icons. Can be used to define custom emoji font either with GoogleFonts library or bundled with the app. | null                          |
 | customBackspaceIcon        | Custom Icon for Backspace button                                                                                                                | null                          |
 | customSearchIcon           | Custom Icon for Search button                                                                                                                   | null                          |
@@ -246,20 +246,23 @@ Each component can also be completely customized individually:
 
 ## Localization
 
-The package currently supports following languages: en, de, es, fr, hi, it, ja, pt, ru, zh.
-In order to let the EmojiPicker choose the right language you need to pass the locale to the config:
+The package bundles the following languages: en, de, es, fr, hi, it, ja, nl, pt, ru, zh.
+
+By default the EmojiPicker only uses the English emoji set (`getEnglishEmojiLocale`), so only English is compiled into your app. To pick the language from `locale` automatically, opt in to all bundled languages with `getDefaultEmojiLocale`:
 
 ```dart
 Config(
     locale: const Locale("ja"),
+    emojiSet: getDefaultEmojiLocale,
 )
 ```
 
-In case you want to support additional languages, you need to create a copy of a emoji set file (see /lib/locales), translate it (optional use `/automation/create_emoji_set.sh` to help you) and adjust the config for `emojiSet`:
+`getDefaultEmojiLocale` references every bundled language, so all of them end up in your app (about 2 MB). To keep the app small, provide your own function that returns only the languages you need. Emoji sets that are not referenced anywhere are tree-shaken from release builds:
 
 ```dart
 EmojiPicker(
     config: Config(
+         locale: const Locale("ja"),
          emojiSet: _getEmojiLocale,
     ),
 )
@@ -276,6 +279,8 @@ List<CategoryEmoji> _getEmojiLocale(Locale locale) {
 }
 ```
 
+In case you want to support additional languages, you need to create a copy of a emoji set file (see /lib/locales), translate it (optional use `/automation/create_emoji_set.sh` to help you) and return it from your `emojiSet` function as shown above.
+
 Example for using `/automation/create_emoji_set.sh` for generating translation in terminal:
 
 1. Fork the repository and open the directory from your terminal
@@ -285,17 +290,8 @@ Example for using `/automation/create_emoji_set.sh` for generating translation i
 cd automation && ./create_emoji_set.sh pt Portuguese
 ```
 
-Feel free to create an issue if you think a specific language should be supported by default. We keep the languages limited for now to avoid the package size growing unnecesserily large.
+Feel free to create an issue if you think a specific language should be supported by default.
 
-In case you want to support only a single language you can just return the same EmojiSet for all locales.
-
-```
-List<CategoryEmoji> _getEmojiLocale(String locale) {
-    return emojiSetEnglish;
-}
-```
-
-Using a single EmojiSet will reduce the package size by about 2 MB.
 If you prefer to use the old EmojiSet (version 3 and below), you can return `defaultEmojiSet`.
 
 ## EmojiPickerController
