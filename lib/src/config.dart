@@ -1,5 +1,4 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
-import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Number of skin tone icons
@@ -11,7 +10,7 @@ class Config {
   const Config({
     this.height = 256,
     this.checkPlatformCompatibility = true,
-    this.emojiSet = getDefaultEmojiLocale,
+    this.emojiSet = getEnglishEmojiSet,
     this.locale = const Locale('en'),
     this.emojiTextStyle,
     this.customBackspaceIcon,
@@ -32,15 +31,21 @@ class Config {
   /// Verify that emoji glyph is supported by the platform (Android only)
   final bool checkPlatformCompatibility;
 
-  /// Useful to provide a customized list of Emoji or add/remove the support
-  /// for specific locales (create similar method as in
-  /// default_emoji_set_locale.dart).
-  /// If not provided, the default emoji set will be used based on the
-  /// locales that are available in the package.
+  /// Returns the emoji set (and with it the search keywords) for [locale].
+  ///
+  /// Defaults to [getEnglishEmojiSet], which always returns
+  /// [emojiSetEnglish]. Pass [getEmojiSetFromAllLocales] to use all locales
+  /// bundled with the package. To keep the app small, provide your own
+  /// function that returns only the sets you need: locales that are not
+  /// referenced anywhere are tree-shaken from release builds.
+  /// If set to null, [emojiSetEnglish] is used.
   final List<CategoryEmoji> Function(Locale locale)? emojiSet;
 
-  /// Locale to choose the fitting language for the emoji set
-  /// This will affect the emoji search results
+  /// Locale passed to [emojiSet] to choose the language of the emoji set,
+  /// which affects the emoji search results.
+  ///
+  /// Has no effect with the default [getEnglishEmojiSet]. Pass
+  /// [getEmojiSetFromAllLocales] or your own function to use it.
   final Locale locale;
 
   /// Custom emoji text style to apply to emoji characters in the grid

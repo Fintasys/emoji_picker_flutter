@@ -1,5 +1,7 @@
 library;
 
+export 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart'
+    show getEmojiSetFromAllLocales, getEnglishEmojiSet;
 export 'package:emoji_picker_flutter/locales/emoji_set.dart';
 export 'package:emoji_picker_flutter/src/bottom_action_bar/bottom_action_bar.dart';
 export 'package:emoji_picker_flutter/src/bottom_action_bar/bottom_action_bar_config.dart';
