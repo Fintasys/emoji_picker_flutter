@@ -1,4 +1,6 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart'
+    show getDefaultEmojiLocale;
 import 'package:material_ui/material_ui.dart';
 import 'package:test/test.dart';
 

@@ -1,3 +1,5 @@
+import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart'
+    show getEnglishEmojiSet;
 import 'package:emoji_picker_flutter/locales/emoji_set_en.dart';
 import 'package:emoji_picker_flutter/src/category_view/category_emoji.dart';
 import 'package:emoji_picker_flutter/src/category_view/recent_tab_behavior.dart';
@@ -443,6 +445,20 @@ class EmojiPickerState extends State<EmojiPicker> {
       final recentEmojiMap = _recentEmoji.map((e) => e.emoji).toList();
       _categoryEmoji.add(CategoryEmoji(Category.RECENT, recentEmojiMap));
     }
+    assert(() {
+      final emojiSet = widget.config.emojiSet;
+      if ((emojiSet == null || emojiSet == getEnglishEmojiSet) &&
+          widget.config.locale.languageCode != 'en') {
+        debugPrint(
+          'EmojiPicker: Config.locale is '
+          '"${widget.config.locale.languageCode}" but the default emojiSet '
+          'only provides English keywords. Pass '
+          '`emojiSet: getEmojiSetFromAllLocales` or your own function to use '
+          'localized emoji sets.',
+        );
+      }
+      return true;
+    }());
     final data =
         widget.config.emojiSet?.call(widget.config.locale) ?? emojiSetEnglish;
     if (widget.config.checkPlatformCompatibility) {

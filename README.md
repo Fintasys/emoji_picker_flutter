@@ -93,7 +93,7 @@ All examples can be found [here](https://github.com/Fintasys/emoji_picker_flutte
 | height                     | Height of Emoji Picker (set to `null` to make widget unconstrained)                                                                             | 256                           |
 | viewOrderConfig            | The exact order in which category view, emoji view and bottom bar appear                                                                        | const ViewOrderConfig()       |
 | checkPlatformCompatibility | Whether to filter out glyphs that platform cannot render with the default font (Android).                                                       | true                          |
-| emojiSet                   | Function returning the emoji set for `locale`. Use `getEmojiSetFromAllLocales` for all bundled languages (see Localization).                        | getEnglishEmojiSet         |
+| emojiSet                   | Function returning the emoji set for `locale`. Use `getEmojiSetFromAllLocales` for all languages (see Localization).                            | getEnglishEmojiSet            |
 | emojiTextStyle             | Text style to apply to individual emoji icons. Can be used to define custom emoji font either with GoogleFonts library or bundled with the app. | null                          |
 | customBackspaceIcon        | Custom Icon for Backspace button                                                                                                                | null                          |
 | customSearchIcon           | Custom Icon for Search button                                                                                                                   | null                          |
@@ -257,7 +257,7 @@ Config(
 )
 ```
 
-`getEmojiSetFromAllLocales` references every bundled language, so all of them end up in your app (about 2 MB). To keep the app small, provide your own function that returns only the languages you need. Emoji sets that are not referenced anywhere are tree-shaken from release builds:
+`getEmojiSetFromAllLocales` references every bundled language, so all of them end up in your app (about 2 MB). To keep the app small, provide your own function that returns only the languages you need. Emoji sets that are not referenced anywhere are tree-shaken from release builds (English is always included, since the picker falls back to it):
 
 ```dart
 EmojiPicker(
