@@ -4,12 +4,11 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Callback function for custom view
-typedef EmojiViewBuilder =
-    Widget Function(
-      Config config,
-      EmojiViewState state,
-      VoidCallback showSearchBar,
-    );
+typedef EmojiViewBuilder = Widget Function(
+  Config config,
+  EmojiViewState state,
+  VoidCallback showSearchBar,
+);
 
 /// Default Widget if no recent is available
 const DefaultNoRecentsWidget = Text(
