@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Only the English set is referenced, so the other bundled locales are
 /// tree-shaken from release builds unless the app uses them elsewhere.
-List<CategoryEmoji> getEnglishEmojiLocale(Locale locale) => emojiSetEnglish;
+List<CategoryEmoji> getEnglishEmojiSet(Locale locale) => emojiSetEnglish;
 
 /// Returns the emoji set matching [locale] from all locales bundled with the
 /// package, falling back to English.
@@ -14,7 +14,7 @@ List<CategoryEmoji> getEnglishEmojiLocale(Locale locale) => emojiSetEnglish;
 /// references every bundled locale, so all of them are compiled into the app.
 /// To ship only the languages you need, write a similar function that returns
 /// just those sets.
-List<CategoryEmoji> getDefaultEmojiLocale(Locale locale) {
+List<CategoryEmoji> getEmojiSetFromAllLocales(Locale locale) {
   switch (locale.languageCode) {
     case 'de':
       return emojiSetGerman;
@@ -42,3 +42,8 @@ List<CategoryEmoji> getDefaultEmojiLocale(Locale locale) {
       return emojiSetEnglish;
   }
 }
+
+/// Renamed to [getEmojiSetFromAllLocales].
+@Deprecated('Use getEmojiSetFromAllLocales instead.')
+List<CategoryEmoji> getDefaultEmojiLocale(Locale locale) =>
+    getEmojiSetFromAllLocales(locale);

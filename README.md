@@ -93,7 +93,7 @@ All examples can be found [here](https://github.com/Fintasys/emoji_picker_flutte
 | height                     | Height of Emoji Picker (set to `null` to make widget unconstrained)                                                                             | 256                           |
 | viewOrderConfig            | The exact order in which category view, emoji view and bottom bar appear                                                                        | const ViewOrderConfig()       |
 | checkPlatformCompatibility | Whether to filter out glyphs that platform cannot render with the default font (Android).                                                       | true                          |
-| emojiSet                   | Function returning the emoji set for `locale`. Use `getDefaultEmojiLocale` for all bundled languages (see Localization).                        | getEnglishEmojiLocale         |
+| emojiSet                   | Function returning the emoji set for `locale`. Use `getEmojiSetFromAllLocales` for all bundled languages (see Localization).                        | getEnglishEmojiSet         |
 | emojiTextStyle             | Text style to apply to individual emoji icons. Can be used to define custom emoji font either with GoogleFonts library or bundled with the app. | null                          |
 | customBackspaceIcon        | Custom Icon for Backspace button                                                                                                                | null                          |
 | customSearchIcon           | Custom Icon for Search button                                                                                                                   | null                          |
@@ -248,16 +248,16 @@ Each component can also be completely customized individually:
 
 The package bundles the following languages: en, de, es, fr, hi, it, ja, nl, pt, ru, zh.
 
-By default the EmojiPicker only uses the English emoji set (`getEnglishEmojiLocale`), so only English is compiled into your app. To pick the language from `locale` automatically, opt in to all bundled languages with `getDefaultEmojiLocale`:
+By default the EmojiPicker only uses the English emoji set (`getEnglishEmojiSet`), so only English is compiled into your app. To pick the language from `locale` automatically, opt in to all bundled languages with `getEmojiSetFromAllLocales`:
 
 ```dart
 Config(
     locale: const Locale("ja"),
-    emojiSet: getDefaultEmojiLocale,
+    emojiSet: getEmojiSetFromAllLocales,
 )
 ```
 
-`getDefaultEmojiLocale` references every bundled language, so all of them end up in your app (about 2 MB). To keep the app small, provide your own function that returns only the languages you need. Emoji sets that are not referenced anywhere are tree-shaken from release builds:
+`getEmojiSetFromAllLocales` references every bundled language, so all of them end up in your app (about 2 MB). To keep the app small, provide your own function that returns only the languages you need. Emoji sets that are not referenced anywhere are tree-shaken from release builds:
 
 ```dart
 EmojiPicker(

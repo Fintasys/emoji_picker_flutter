@@ -1,7 +1,8 @@
 ## Unreleased
 
-- **Breaking:** `Config.emojiSet` now defaults to `getEnglishEmojiLocale`, which always returns `emojiSetEnglish`. Previously the default picked the set matching `Config.locale`, which referenced every bundled locale and kept all of them (about 2 MB) in every app, even apps that provided their own `emojiSet`. Unused locales are now tree-shaken from release builds.
-  - To keep the previous behavior, pass `emojiSet: getDefaultEmojiLocale`. It is now exported from `package:emoji_picker_flutter/emoji_picker_flutter.dart`.
+- **Breaking:** `Config.emojiSet` now defaults to `getEnglishEmojiSet`, which always returns `emojiSetEnglish`. Previously the default picked the set matching `Config.locale`, which referenced every bundled locale and kept all of them (about 2 MB) in every app, even apps that provided their own `emojiSet`. Unused locales are now tree-shaken from release builds.
+  - To keep the previous behavior, pass `emojiSet: getEmojiSetFromAllLocales`. It is now exported from `package:emoji_picker_flutter/emoji_picker_flutter.dart`.
+  - `getDefaultEmojiLocale` is renamed to `getEmojiSetFromAllLocales` to make clear it bundles every language. The old name still works but is deprecated.
   - Setting `emojiSet` to `null` now falls back to `emojiSetEnglish`.
 - Add optional English keyword matching alongside the selected locale; search always uses the current emoji dataset after locale/custom-set changes.
 

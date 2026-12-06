@@ -10,7 +10,7 @@ class Config {
   const Config({
     this.height = 256,
     this.checkPlatformCompatibility = true,
-    this.emojiSet = getEnglishEmojiLocale,
+    this.emojiSet = getEnglishEmojiSet,
     this.locale = const Locale('en'),
     this.emojiTextStyle,
     this.customBackspaceIcon,
@@ -33,8 +33,8 @@ class Config {
 
   /// Returns the emoji set (and with it the search keywords) for [locale].
   ///
-  /// Defaults to [getEnglishEmojiLocale], which always returns
-  /// [emojiSetEnglish]. Pass [getDefaultEmojiLocale] to use all locales
+  /// Defaults to [getEnglishEmojiSet], which always returns
+  /// [emojiSetEnglish]. Pass [getEmojiSetFromAllLocales] to use all locales
   /// bundled with the package. To keep the app small, provide your own
   /// function that returns only the sets you need: locales that are not
   /// referenced anywhere are tree-shaken from release builds.
