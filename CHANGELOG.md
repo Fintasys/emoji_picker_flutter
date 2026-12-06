@@ -6,6 +6,8 @@
   - In debug builds, a message is printed when `Config.locale` is not English but the default English-only `emojiSet` is used.
   - Setting `emojiSet` to `null` now falls back to `emojiSetEnglish`.
 - Add optional English keyword matching alongside the selected locale; search always uses the current emoji dataset after locale/custom-set changes.
+- Android: migrate the plugin build to Kotlin DSL and Built-in Kotlin (AGP 9). The Kotlin Gradle Plugin is only applied on AGP < 9 or when `android.builtInKotlin=false`, and Flutter no longer warns that this plugin applies KGP ([#277](https://github.com/Fintasys/emoji_picker_flutter/issues/277), [#284](https://github.com/Fintasys/emoji_picker_flutter/issues/284))
+- iOS/macOS: add the `FlutterFramework` dependency to the Swift Package Manager manifests, which future Flutter versions require ([#279](https://github.com/Fintasys/emoji_picker_flutter/issues/279))
 
 ## 4.5.4
 

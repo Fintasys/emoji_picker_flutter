@@ -12,11 +12,15 @@ let package = Package(
         // If the plugin name contains "_", replace with "-" for the library name.
         .library(name: "emoji-picker-flutter", targets: ["emoji_picker_flutter"])
     ],
-    dependencies: [],
+    dependencies: [
+        .package(name: "FlutterFramework", path: "../FlutterFramework")
+    ],
     targets: [
         .target(
             name: "emoji_picker_flutter",
-            dependencies: [],
+            dependencies: [
+                .product(name: "FlutterFramework", package: "FlutterFramework")
+            ],
             resources: [
                 // TODO: If your plugin requires a privacy manifest
                 // (e.g. if it uses any required reason APIs), update the PrivacyInfo.xcprivacy file
