@@ -1,4 +1,4 @@
-## 5.0.0 (unreleased)
+## 5.0.0
 
 - Add Korean emoji keywords (`emojiSetKorean`, locale `ko`) from pinned Unicode CLDR 48.1.
 - Add Danish, Finnish, Icelandic, Norwegian Bokmål/Nynorsk, Polish, and Swedish emoji keywords from pinned Unicode CLDR 48.1, including inherited and derived annotations.
@@ -8,8 +8,10 @@
   - In debug builds, a message is printed when `Config.locale` is not English but the default English-only `emojiSet` is used.
   - Setting `emojiSet` to `null` now falls back to `emojiSetEnglish`.
 - Search also matches the start of words inside keywords, so searching a country name such as "andorra" finds its flag ("Flag: Andorra").
-- Add optional English keyword matching alongside the selected locale; search always uses the current emoji dataset after locale/custom-set changes.
-- Android: migrate the plugin build to Kotlin DSL and Built-in Kotlin (AGP 9). The Kotlin Gradle Plugin is only applied on AGP < 9 or when `android.builtInKotlin=false`, and Flutter no longer warns that this plugin applies KGP ([#277](https://github.com/Fintasys/emoji_picker_flutter/issues/277), [#284](https://github.com/Fintasys/emoji_picker_flutter/issues/284))
+- Add optional English keyword matching alongside the selected locale; search always uses the current emoji dataset after locale/custom-set changes (Thx to @estien)
+- Add emojis from Unicode Emoji 17.0 (Thx to @small-lovely-cat)
+- Migrate from `flutter/material` to the standalone `material_ui` package (Thx to @dcsmit)
+- Android: migrate the plugin build to Kotlin DSL and Built-in Kotlin (AGP 9). The Kotlin Gradle Plugin is only applied on AGP < 9 or when `android.builtInKotlin=false`, and Flutter no longer warns that this plugin applies KGP ([#277](https://github.com/Fintasys/emoji_picker_flutter/issues/277), [#284](https://github.com/Fintasys/emoji_picker_flutter/issues/284)) (Thx to @Mohammad-Areeb-Kashaf)
 - iOS/macOS: add the `FlutterFramework` dependency to the Swift Package Manager manifests, which future Flutter versions require ([#279](https://github.com/Fintasys/emoji_picker_flutter/issues/279))
 - **Breaking:** Bump minimum Flutter version to `3.47.0` (Dart `3.13.0`). The `material_ui` and `cupertino_ui` dependencies require it; older Flutter versions previously failed during `flutter pub get` with a dependency resolution error instead of a clear SDK constraint.
 
