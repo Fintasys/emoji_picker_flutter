@@ -19,6 +19,10 @@ class EmojiPickerUtils {
 
   static final EmojiPickerUtils _singleton = EmojiPickerUtils._internal();
   static final RegExp _whitespaceRegExp = RegExp(r'\s+');
+  static final RegExp _wordCharRegExp = RegExp(
+    r'[\p{L}\p{M}\p{N}]',
+    unicode: true,
+  );
   static final Map<String, List<String>> _englishKeywords = {
     for (final category in emojiSetEnglish)
       for (final emoji in category.emoji)
@@ -38,6 +42,10 @@ class EmojiPickerUtils {
       Future.value(EmojiPickerInternalUtils().filterUnsupported(data));
 
   /// Search the supplied emoji set by keyword prefixes or an exact glyph.
+  ///
+  /// Each search term matches the start of a keyword or of any word inside
+  /// one, so "andorra" finds the keyword "flag: Andorra" and "emirates" finds
+  /// "flag: United Arab Emirates".
   ///
   /// When [includeEnglishKeywords] is true, English keywords are searched
   /// alongside the supplied keywords for the same glyph. Returned emojis keep
@@ -80,9 +88,30 @@ class EmojiPickerUtils {
           ),
       };
       return keywordSet.every(
-        (query) => keywords.any((keyword) => keyword.startsWith(query)),
+        (query) => keywords.any((keyword) => _startsWord(keyword, query)),
       );
     }).toList();
+  }
+
+  /// Whether [query] starts [keyword] or starts a word inside it, i.e. follows
+  /// a character that is not a letter, combining mark or digit.
+  ///
+  /// Runs on every keyword for every keystroke, so it avoids allocating:
+  /// only the character before each occurrence of [query] is checked.
+  static bool _startsWord(String keyword, String query) {
+    if (keyword.startsWith(query)) return true;
+    for (
+      var i = keyword.indexOf(query, 1);
+      i != -1;
+      i = keyword.indexOf(query, i + 1)
+    ) {
+      var start = i - 1;
+      final unit = keyword.codeUnitAt(start);
+      // Step back over a surrogate pair so the regex sees the whole character.
+      if (unit >= 0xDC00 && unit <= 0xDFFF && start > 0) start--;
+      if (!_wordCharRegExp.hasMatch(keyword.substring(start, i))) return true;
+    }
+    return false;
   }
 
   /// Add an emoji to recently used list or increase its counter
