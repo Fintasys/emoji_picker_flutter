@@ -36,6 +36,8 @@ List<CategoryEmoji> getEmojiSetFromAllLocales(Locale locale) {
       return emojiSetItalian;
     case 'ja':
       return emojiSetJapanese;
+    case 'ko':
+      return emojiSetKorean;
     case 'nb':
       return emojiSetNorwegianBokmal;
     case 'nl':

@@ -246,7 +246,7 @@ Each component can also be completely customized individually:
 
 ## Localization
 
-The package bundles the following languages: da, de, en, es, fi, fr, hi, is, it, ja, nb, nl, nn, pl, pt, ru, sv, zh. Norwegian Bokmål also accepts `no` as an alias for `nb`.
+The package bundles the following languages: da, de, en, es, fi, fr, hi, is, it, ja, ko, nb, nl, nn, pl, pt, ru, sv, zh. Norwegian Bokmål also accepts `no` as an alias for `nb`.
 
 By default the EmojiPicker only uses the English emoji set (`getEnglishEmojiSet`), so only English is compiled into your app. To pick the language from `locale` automatically, opt in to all bundled languages with `getEmojiSetFromAllLocales`:
 
