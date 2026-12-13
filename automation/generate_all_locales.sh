@@ -24,6 +24,7 @@ locales=(
     "is Icelandic"
     "it Italian"
     "ja Japanese"
+    "ko Korean"
     "nb NorwegianBokmal"
     "nl Dutch"
     "nn NorwegianNynorsk"

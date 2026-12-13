@@ -32,6 +32,7 @@ void main() {
     'da': 'hjerte',
     'fi': 'sydän',
     'is': 'hjarta',
+    'ko': '하트',
     'nb': 'hjerte',
     'nn': 'hjarte',
     'pl': 'serce',

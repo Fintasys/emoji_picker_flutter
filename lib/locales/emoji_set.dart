@@ -8,6 +8,7 @@ export 'package:emoji_picker_flutter/locales/emoji_set_hi.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_is.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_it.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_ja.dart';
+export 'package:emoji_picker_flutter/locales/emoji_set_ko.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_nb.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_nl.dart';
 export 'package:emoji_picker_flutter/locales/emoji_set_nn.dart';
