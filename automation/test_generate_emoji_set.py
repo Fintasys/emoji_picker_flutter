@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_emoji_set import Cldr, dart_string, generate, normalized_glyph
+from generate_emoji_set import Cldr, dart_literal, dart_string, generate, normalized_glyph
 
 
 class GeneratorTest(unittest.TestCase):
@@ -20,7 +20,7 @@ class GeneratorTest(unittest.TestCase):
     def write(self, path, text):
         file = self.root / path
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(text)
+        file.write_text(text, encoding='utf-8')
 
     def test_bokmal_uses_cldr_norwegian_parent(self):
         self.assertEqual(self.cldr.keywords('nb', '❤️', ''), 'hjerte | rødt | rødt hjerte')
@@ -36,6 +36,14 @@ class GeneratorTest(unittest.TestCase):
     def test_missing_translation_falls_back_to_english_then_template(self):
         self.assertEqual(self.cldr.keywords('nn', '🍎', ''), 'apple | fruit')
         self.assertEqual(self.cldr.keywords('nn', '🫠', 'Melting Face'), 'Melting Face')
+
+    def test_decodes_dart_string_literals(self):
+        self.assertEqual(dart_literal("'a\\'b\\\\c\\$d\\ne'"), "a'b\\c$d\ne")
+        self.assertEqual(dart_literal("'\\u{1F600}\\u2764\\x41'"), '\U0001F600\u2764A')
+
+    def test_template_with_dart_unicode_escapes(self):
+        result = generate('nn', 'NorwegianNynorsk', self.cldr, "Emoji('\\u{1F600}', 'Grinning Face')")
+        self.assertIn("'glad'", result)
 
     def test_valid_dart_escaping(self):
         self.assertEqual(dart_string("a'b\\c$d\ne"), "'a\\'b\\\\c\\$d\\ne'")

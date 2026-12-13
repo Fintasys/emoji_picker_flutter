@@ -16,44 +16,44 @@ List<CategoryEmoji> getEnglishEmojiSet(Locale locale) => emojiSetEnglish;
 /// just those sets.
 List<CategoryEmoji> getEmojiSetFromAllLocales(Locale locale) {
   switch (locale.languageCode) {
+    case 'da':
+      return emojiSetDanish;
     case 'de':
       return emojiSetGerman;
     case 'en':
       return emojiSetEnglish;
     case 'es':
       return emojiSetSpanish;
+    case 'fi':
+      return emojiSetFinnish;
     case 'fr':
       return emojiSetFrance;
     case 'hi':
       return emojiSetHindi;
+    case 'is':
+      return emojiSetIcelandic;
     case 'it':
       return emojiSetItalian;
     case 'ja':
       return emojiSetJapanese;
+    case 'nb':
+      return emojiSetNorwegianBokmal;
     case 'nl':
       return emojiSetDutch;
+    case 'nn':
+      return emojiSetNorwegianNynorsk;
+    case 'pl':
+      return emojiSetPolish;
     case 'pt':
       return emojiSetPortuguese;
     case 'ru':
       return emojiSetRussian;
-    case 'zh':
-      return emojiSetChinese;
-    case 'da':
-      return emojiSetDanish;
-    case 'fi':
-      return emojiSetFinnish;
-    case 'is':
-      return emojiSetIcelandic;
-    case 'nb':
-      return emojiSetNorwegianBokmal;
-    case 'nn':
-      return emojiSetNorwegianNynorsk;
-    case 'no':
-      return emojiSetNorwegianBokmal;
-    case 'pl':
-      return emojiSetPolish;
     case 'sv':
       return emojiSetSwedish;
+    case 'zh':
+      return emojiSetChinese;
+    case 'no':
+      return emojiSetNorwegianBokmal;
     default:
       return emojiSetEnglish;
   }
