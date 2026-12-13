@@ -19,6 +19,10 @@ class EmojiPickerUtils {
 
   static final EmojiPickerUtils _singleton = EmojiPickerUtils._internal();
   static final RegExp _whitespaceRegExp = RegExp(r'\s+');
+  static final RegExp _wordSeparatorRegExp = RegExp(
+    r'[^\p{L}\p{M}\p{N}]+',
+    unicode: true,
+  );
   static final Map<String, List<String>> _englishKeywords = {
     for (final category in emojiSetEnglish)
       for (final emoji in category.emoji)
@@ -38,6 +42,10 @@ class EmojiPickerUtils {
       Future.value(EmojiPickerInternalUtils().filterUnsupported(data));
 
   /// Search the supplied emoji set by keyword prefixes or an exact glyph.
+  ///
+  /// Each search term matches the start of a keyword or of any word inside
+  /// one, so "andorra" finds the keyword "flag: Andorra" and "emirates" finds
+  /// "flag: United Arab Emirates".
   ///
   /// When [includeEnglishKeywords] is true, English keywords are searched
   /// alongside the supplied keywords for the same glyph. Returned emojis keep
@@ -79,8 +87,13 @@ class EmojiPickerUtils {
             (e) => e.toLowerCase(),
           ),
       };
+      final terms = <String>{
+        ...keywords,
+        for (final keyword in keywords)
+          ...keyword.split(_wordSeparatorRegExp).where((e) => e.isNotEmpty),
+      };
       return keywordSet.every(
-        (query) => keywords.any((keyword) => keyword.startsWith(query)),
+        (query) => terms.any((term) => term.startsWith(query)),
       );
     }).toList();
   }

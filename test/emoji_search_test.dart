@@ -99,6 +99,29 @@ void main() {
     },
   );
 
+  test(
+    'matches words inside keywords, such as country names in flags',
+    () async {
+      const andorra = Emoji('🇦🇩', 'Flag: Andorra');
+      const uae = Emoji('🇦🇪', 'flag | flag: United Arab Emirates');
+      const japanese = Emoji('🇯🇵', '旗: 日本');
+      const flags = [
+        CategoryEmoji(Category.FLAGS, [andorra, uae, japanese]),
+      ];
+      Future<List<Emoji>> searchFlags(String text) =>
+          utils.searchEmoji(text, flags, checkPlatformCompatibility: false);
+
+      expect(await searchFlags('andorra'), [andorra]);
+      expect(await searchFlags('ANDOR'), [andorra]);
+      expect(await searchFlags('emirates'), [uae]);
+      expect(await searchFlags('arab emir'), [uae]);
+      expect(await searchFlags('flag: united'), [uae]);
+      expect(await searchFlags('日本'), [japanese]);
+      expect(await searchFlags('flag'), [andorra, uae]);
+      expect(await searchFlags('dorra'), isEmpty);
+    },
+  );
+
   test('config equality includes the English matching option', () {
     expect(
       const SearchViewConfig(),
