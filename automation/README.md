@@ -1,10 +1,22 @@
 # Emoji keyword generation
 
 Run `python3 automation/generate_emoji_set.py nb NorwegianBokmal` from any
-working directory, or use the compatible `create_emoji_set.sh` wrapper.
-Python 3 is the only generation dependency. Format generated Dart files using
-the project's Flutter/Dart SDK after generation. `generate_all_locales.sh`
-regenerates all registered datasets and locale exports.
+working directory, or use the compatible `create_emoji_set.sh` wrapper (set
+`PYTHON` to pick another interpreter, e.g. `PYTHON=python`). Python 3 and the
+project's Dart SDK are the only dependencies. Output is written as UTF-8 with
+LF line endings and formatted with `dart format`; pass `--no-format` to skip it.
+
+`generate_all_locales.sh` also rewrites `lib/locales/emoji_set.dart` and
+`lib/locales/default_emoji_set_locale.dart`:
+
+- `./generate_all_locales.sh` regenerates **every** dataset, including the
+  existing ones such as English and German. Review those diffs carefully.
+- `./generate_all_locales.sh da fi` regenerates only the named datasets.
+- `./generate_all_locales.sh --index-only` regenerates only the export and
+  switch files, e.g. after adding a locale to the script's list.
+
+If a dataset fails, the script stops with the error and leaves both index files
+unchanged.
 
 The source is Unicode CLDR **48.1**, pinned to commit
 `225136a3bd3eff573f3d64c8fa25d6f9afa974ad`. Both `common/annotations` and

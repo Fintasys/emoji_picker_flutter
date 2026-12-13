@@ -281,7 +281,7 @@ List<CategoryEmoji> _getEmojiLocale(Locale locale) {
 
 To support additional languages, generate or translate an emoji set file (see `lib/locales`) and return it from your `emojiSet` function as shown above. See `automation/README.md` for reproducible generation from pinned Unicode CLDR data.
 
-Example for using `/automation/create_emoji_set.sh` for generating translation in terminal:
+Example for using `/automation/create_emoji_set.sh` for generating translation in terminal (requires Python 3 and the Dart SDK):
 
 1. Fork the repository and open the directory from your terminal
 2. Run command below
@@ -289,6 +289,8 @@ Example for using `/automation/create_emoji_set.sh` for generating translation i
 ```
 cd automation && ./create_emoji_set.sh pt Portuguese
 ```
+
+To bundle a new language with the package, also add it to the `locales` list in `automation/generate_all_locales.sh` and run `./generate_all_locales.sh --index-only`.
 
 Feel free to create an issue if you think a specific language should be supported by default.
 

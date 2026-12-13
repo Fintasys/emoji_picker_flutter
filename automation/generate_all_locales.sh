@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
+# Regenerates the bundled emoji sets, lib/locales/emoji_set.dart and
+# lib/locales/default_emoji_set_locale.dart.
+#
+# Usage:
+#   ./generate_all_locales.sh              regenerate every dataset (all locales change)
+#   ./generate_all_locales.sh da fi        regenerate only these datasets
+#   ./generate_all_locales.sh --index-only regenerate only the export and switch files
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 outputDir="../lib/locales"
 outputFile="$outputDir/default_emoji_set_locale.dart"
-
-echo "Generating all locales"
->"$outputDir/emoji_set.dart"
-echo "====================="
+exportFile="$outputDir/emoji_set.dart"
 
 locales=(
     "da Danish"
@@ -30,15 +34,67 @@ locales=(
     "zh Chinese"
 )
 
+regenerateAll=true
+selected=()
+if [[ $# -gt 0 ]]; then
+    regenerateAll=false
+    if [[ "$1" == "--index-only" ]]; then
+        shift
+        if [[ $# -gt 0 ]]; then
+            echo "--index-only takes no locale arguments" >&2
+            exit 2
+        fi
+    else
+        selected=("$@")
+    fi
+fi
+
+for code in "${selected[@]+"${selected[@]}"}"; do
+    known=false
+    for locale in "${locales[@]}"; do
+        if [[ "${locale%% *}" == "$code" ]]; then
+            known=true
+        fi
+    done
+    if [[ "$known" == false ]]; then
+        echo "Unknown locale '$code'. Add it to the locales list first." >&2
+        exit 2
+    fi
+done
+
+shouldGenerate() {
+    local code="$1"
+    if [[ "$regenerateAll" == true ]]; then
+        return 0
+    fi
+    for wanted in "${selected[@]+"${selected[@]}"}"; do
+        if [[ "$wanted" == "$code" ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+tmpDir="$(mktemp -d)"
+trap 'rm -rf "$tmpDir"' EXIT
+tmpExports="$tmpDir/emoji_set.dart"
+tmpSwitch="$tmpDir/default_emoji_set_locale.dart"
+
+echo "Generating locales"
+echo "====================="
+
 for locale in "${locales[@]}"; do
-    IFS=" " read code lang <<<"$locale" # Split the locale string into code and language
-    echo "$lang - $code"
-    ./create_emoji_set.sh "$code" "$lang" >/dev/null 2>&1
-    echo "export 'package:emoji_picker_flutter/locales/emoji_set_$code.dart';" >>"$outputDir/emoji_set.dart"
+    IFS=" " read -r code lang <<<"$locale" # Split the locale string into code and language
+    if shouldGenerate "$code"; then
+        echo "$lang - $code"
+        # Errors stay visible; set -e stops before any index file is replaced.
+        ./create_emoji_set.sh "$code" "$lang" >/dev/null
+    fi
+    echo "export 'package:emoji_picker_flutter/locales/emoji_set_$code.dart';" >>"$tmpExports"
 done
 
 # Create the default emoji set locale file
-cat >"$outputFile" <<'DART'
+cat >"$tmpSwitch" <<'DART'
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -61,21 +117,20 @@ DART
 
 # Dynamically add case statements
 for locale in "${locales[@]}"; do
-    IFS=" " read code lang <<<"$locale" # Split the locale string into code and language
-    emojiSetVar="emojiSet$lang"
-    echo "    case '$code':" >>"$outputFile"
-    echo "      return $emojiSetVar;" >>"$outputFile"
+    IFS=" " read -r code lang <<<"$locale"
+    echo "    case '$code':" >>"$tmpSwitch"
+    echo "      return emojiSet$lang;" >>"$tmpSwitch"
 done
 
-echo "    case 'no':" >>"$outputFile"
-echo "      return emojiSetNorwegianBokmal;" >>"$outputFile"
+echo "    case 'no':" >>"$tmpSwitch"
+echo "      return emojiSetNorwegianBokmal;" >>"$tmpSwitch"
 
 # Default case
-echo "    default:" >>"$outputFile"
-echo "      return emojiSetEnglish;" >>"$outputFile"
-echo "  }" >>"$outputFile"
-echo "}" >>"$outputFile"
-cat >>"$outputFile" <<'DART'
+echo "    default:" >>"$tmpSwitch"
+echo "      return emojiSetEnglish;" >>"$tmpSwitch"
+echo "  }" >>"$tmpSwitch"
+echo "}" >>"$tmpSwitch"
+cat >>"$tmpSwitch" <<'DART'
 
 /// Renamed to [getEmojiSetFromAllLocales].
 @Deprecated('Use getEmojiSetFromAllLocales instead.')
@@ -83,5 +138,9 @@ List<CategoryEmoji> getDefaultEmojiLocale(Locale locale) =>
     getEmojiSetFromAllLocales(locale);
 DART
 
+mv "$tmpExports" "$exportFile"
+mv "$tmpSwitch" "$outputFile"
+dart format "$exportFile" "$outputFile" >/dev/null
+
 echo "====================="
-echo "All locales generated"
+echo "Locales generated"
