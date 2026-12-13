@@ -1,7 +1,7 @@
 ## 5.0.0
 
 - Add Korean emoji keywords (`emojiSetKorean`, locale `ko`) from pinned Unicode CLDR 48.1.
-- Add Danish, Finnish, Icelandic, Norwegian Bokmål/Nynorsk, Polish, and Swedish emoji keywords from pinned Unicode CLDR 48.1, including inherited and derived annotations.
+- Add Danish, Finnish, Icelandic, Norwegian Bokmål/Nynorsk, Polish, and Swedish emoji keywords from pinned Unicode CLDR 48.1, including inherited and derived annotations (Thx to @estien)
 - **Breaking:** `Config.emojiSet` now defaults to `getEnglishEmojiSet`, which always returns `emojiSetEnglish`. Previously the default picked the set matching `Config.locale`, which referenced every bundled locale and kept all of them (about 2 MB) in every app, even apps that provided their own `emojiSet`. Unused locales are now tree-shaken from release builds.
   - To keep the previous behavior, pass `emojiSet: getEmojiSetFromAllLocales`. It is now exported from `package:emoji_picker_flutter/emoji_picker_flutter.dart`.
   - `getDefaultEmojiLocale` is renamed to `getEmojiSetFromAllLocales` to make clear it bundles every language. The old name still works through `package:emoji_picker_flutter/locales/default_emoji_set_locale.dart` but is deprecated.
