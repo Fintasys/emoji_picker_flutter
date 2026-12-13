@@ -246,7 +246,7 @@ Each component can also be completely customized individually:
 
 ## Localization
 
-The package bundles the following languages: en, de, es, fr, hi, it, ja, nl, pt, ru, zh.
+The package bundles the following languages: da, de, en, es, fi, fr, hi, is, it, ja, nb, nl, nn, pl, pt, ru, sv, zh. Norwegian Bokmål also accepts `no` as an alias for `nb`.
 
 By default the EmojiPicker only uses the English emoji set (`getEnglishEmojiSet`), so only English is compiled into your app. To pick the language from `locale` automatically, opt in to all bundled languages with `getEmojiSetFromAllLocales`:
 
@@ -279,7 +279,7 @@ List<CategoryEmoji> _getEmojiLocale(Locale locale) {
 }
 ```
 
-In case you want to support additional languages, you need to create a copy of a emoji set file (see /lib/locales), translate it (optional use `/automation/create_emoji_set.sh` to help you) and return it from your `emojiSet` function as shown above.
+To support additional languages, generate or translate an emoji set file (see `lib/locales`) and return it from your `emojiSet` function as shown above. See `automation/README.md` for reproducible generation from pinned Unicode CLDR data.
 
 Example for using `/automation/create_emoji_set.sh` for generating translation in terminal:
 
