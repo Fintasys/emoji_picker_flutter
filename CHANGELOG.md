@@ -1,3 +1,7 @@
+## 5.0.1
+
+- Android: fix build failure (`cannot find symbol EmojiPickerFlutterPlugin` in `GeneratedPluginRegistrant.java`) in apps that set `android.builtInKotlin=false`, which `flutter create` writes on Flutter 3.50. The plugin no longer sets `android.builtInKotlin=true` in its own `gradle.properties`, so it follows the app's setting ([#294](https://github.com/Fintasys/emoji_picker_flutter/issues/294)) (Thx to @ewankirk)
+
 ## 5.0.0
 
 - Add Korean emoji keywords (`emojiSetKorean`, locale `ko`) from pinned Unicode CLDR 48.1.
