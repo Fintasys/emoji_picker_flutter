@@ -80,7 +80,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('category tabs prefer Config.locale unless it is English', (
+  testWidgets('category tabs prefer Config.locale if it is set', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
@@ -99,8 +99,17 @@ void main() {
       config: const Config(locale: Locale('en')),
       locale: const Locale('de'),
     );
+    expect(find.bySemanticsLabel(RegExp('^Flags\n')), findsOneWidget);
+
+    await pumpPicker(tester, locale: const Locale('de'));
     expect(find.bySemanticsLabel(RegExp('^Flaggen\n')), findsOneWidget);
     handle.dispose();
+  });
+
+  test('Config.locale defaults to English', () {
+    expect(const Config().locale, const Locale('en'));
+    expect(const Config().isLocaleSet, isFalse);
+    expect(const Config(locale: Locale('en')).isLocaleSet, isTrue);
   });
 
   test('every bundled language has a label for each category', () {

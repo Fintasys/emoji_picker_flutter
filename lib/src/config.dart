@@ -11,7 +11,7 @@ class Config {
     this.height = 256,
     this.checkPlatformCompatibility = true,
     this.emojiSet = getEnglishEmojiSet,
-    this.locale = const Locale('en'),
+    Locale? locale,
     this.emojiTextStyle,
     this.customBackspaceIcon,
     this.customSearchIcon,
@@ -23,7 +23,8 @@ class Config {
     this.categoryViewConfig = const CategoryViewConfig(),
     this.bottomActionBarConfig = const BottomActionBarConfig(),
     this.searchViewConfig = const SearchViewConfig(),
-  });
+  }) : locale = locale ?? const Locale('en'),
+       isLocaleSet = locale != null;
 
   /// Max Height of the Emoji's view
   /// If explicitly set to null, the emoji view will not be constrained by
@@ -44,14 +45,19 @@ class Config {
   final List<CategoryEmoji> Function(Locale locale)? emojiSet;
 
   /// Locale passed to [emojiSet] to choose the language of the emoji set,
-  /// which affects the emoji search results.
+  /// which affects the emoji search results. Defaults to English.
   ///
   /// Has no effect on the emoji set with the default [getEnglishEmojiSet]. Pass
   /// [getEmojiSetFromAllLocales] or your own function to use it.
   ///
-  /// Unless it is English, it is also the language of the default
-  /// [CategoryViewConfig.categoryLabels].
+  /// If set, it is also the language of the default
+  /// [CategoryViewConfig.categoryLabels]. Otherwise they use the language of
+  /// the app.
   final Locale locale;
+
+  /// Whether [locale] was passed to the constructor, as opposed to being the
+  /// default
+  final bool isLocaleSet;
 
   /// Custom emoji text style to apply to emoji characters in the grid
   ///
@@ -108,6 +114,7 @@ class Config {
         other.checkPlatformCompatibility == checkPlatformCompatibility &&
         other.emojiSet == emojiSet &&
         other.locale == locale &&
+        other.isLocaleSet == isLocaleSet &&
         other.emojiTextStyle == emojiTextStyle &&
         other.customBackspaceIcon == customBackspaceIcon &&
         other.customSearchIcon == customSearchIcon &&
@@ -126,6 +133,7 @@ class Config {
       checkPlatformCompatibility.hashCode ^
       emojiSet.hashCode ^
       locale.hashCode ^
+      isLocaleSet.hashCode ^
       (emojiTextStyle?.hashCode ?? 0) ^
       customBackspaceIcon.hashCode ^
       customSearchIcon.hashCode ^

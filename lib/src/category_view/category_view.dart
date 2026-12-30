@@ -54,8 +54,7 @@ IconData getIconForCategory(CategoryIcons categoryIcons, Category category) {
 /// Returns the label for the category.
 ///
 /// If [CategoryViewConfig.categoryLabels] doesn't define it, a default text in
-/// the language of [Config.locale] is used. As that is English unless it is
-/// set, the language of the app is used instead if it is English.
+/// the language of [Config.locale] is used, or of the app if that is not set.
 String getLabelForCategory(
   BuildContext context,
   Config config,
@@ -76,9 +75,9 @@ String getLabelForCategory(
   if (label != null) {
     return label;
   }
-  final locale = config.locale.languageCode == 'en'
-      ? Localizations.maybeLocaleOf(context)
-      : config.locale;
+  final locale = config.isLocaleSet
+      ? config.locale
+      : Localizations.maybeLocaleOf(context);
   return getDefaultCategoryLabels(locale)[category]!;
 }
 
