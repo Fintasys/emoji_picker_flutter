@@ -58,11 +58,7 @@ class DefaultCategoryTabBar extends StatelessWidget {
     return Tab(
       icon: Icon(
         getIconForCategory(config.categoryViewConfig.categoryIcons, category),
-        semanticLabel: getLabelForCategory(
-          context,
-          config.categoryViewConfig.categoryLabels,
-          category,
-        ),
+        semanticLabel: getLabelForCategory(context, config, category),
       ),
     );
   }

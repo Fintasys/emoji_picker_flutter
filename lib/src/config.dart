@@ -46,8 +46,11 @@ class Config {
   /// Locale passed to [emojiSet] to choose the language of the emoji set,
   /// which affects the emoji search results.
   ///
-  /// Has no effect with the default [getEnglishEmojiSet]. Pass
+  /// Has no effect on the emoji set with the default [getEnglishEmojiSet]. Pass
   /// [getEmojiSetFromAllLocales] or your own function to use it.
+  ///
+  /// Unless it is English, it is also the language of the default
+  /// [CategoryViewConfig.categoryLabels].
   final Locale locale;
 
   /// Custom emoji text style to apply to emoji characters in the grid

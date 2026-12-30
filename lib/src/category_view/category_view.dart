@@ -51,13 +51,17 @@ IconData getIconForCategory(CategoryIcons categoryIcons, Category category) {
   }
 }
 
-/// Returns the label for the category, in the language of the app if
-/// [categoryLabels] doesn't define it
+/// Returns the label for the category.
+///
+/// If [CategoryViewConfig.categoryLabels] doesn't define it, a default text in
+/// the language of [Config.locale] is used. As that is English unless it is
+/// set, the language of the app is used instead if it is English.
 String getLabelForCategory(
   BuildContext context,
-  CategoryLabels categoryLabels,
+  Config config,
   Category category,
 ) {
+  final categoryLabels = config.categoryViewConfig.categoryLabels;
   final label = switch (category) {
     Category.RECENT => categoryLabels.recent,
     Category.SMILEYS => categoryLabels.smileys,
@@ -69,8 +73,13 @@ String getLabelForCategory(
     Category.SYMBOLS => categoryLabels.symbols,
     Category.FLAGS => categoryLabels.flags,
   };
-  return label ??
-      getDefaultCategoryLabels(Localizations.maybeLocaleOf(context))[category]!;
+  if (label != null) {
+    return label;
+  }
+  final locale = config.locale.languageCode == 'en'
+      ? Localizations.maybeLocaleOf(context)
+      : config.locale;
+  return getDefaultCategoryLabels(locale)[category]!;
 }
 
 /// Template class for custom implementation

@@ -302,10 +302,10 @@ If you prefer to use the old EmojiSet (version 3 and below), you can return `def
 
 ### Labels for screen readers
 
-The buttons and category tabs have labels in the language of your app. They follow the app's locale, not `Config.locale`:
+The buttons and category tabs have translated labels:
 
-- Buttons use the texts of `MaterialLocalizations`. Add `GlobalMaterialLocalizations.delegates` from `material_ui` and your `supportedLocales` to your `MaterialApp` to get them translated.
-- Category tabs are translated to all languages listed above, and use English for any other language.
+- Buttons use the texts of `MaterialLocalizations`, so they follow the locale of your app, not `Config.locale`. Add `GlobalMaterialLocalizations.delegates` from `material_ui` and your `supportedLocales` to your `MaterialApp` to get them translated.
+- Category tabs use `Config.locale`, or the locale of your app if `Config.locale` is English (the default). They are translated to all languages listed above, and use English for any other language.
 
 You can replace each text. Set a tooltip to an empty string to remove it:
 

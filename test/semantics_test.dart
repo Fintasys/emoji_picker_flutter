@@ -80,6 +80,29 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('category tabs prefer Config.locale unless it is English', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpPicker(tester, config: const Config(locale: Locale('ja')));
+    expect(find.bySemanticsLabel(RegExp('^旗\n')), findsOneWidget);
+
+    await pumpPicker(
+      tester,
+      config: const Config(locale: Locale('ja')),
+      locale: const Locale('de'),
+    );
+    expect(find.bySemanticsLabel(RegExp('^旗\n')), findsOneWidget);
+
+    await pumpPicker(
+      tester,
+      config: const Config(locale: Locale('en')),
+      locale: const Locale('de'),
+    );
+    expect(find.bySemanticsLabel(RegExp('^Flaggen\n')), findsOneWidget);
+    handle.dispose();
+  });
+
   test('every bundled language has a label for each category', () {
     final english = getDefaultCategoryLabels(const Locale('en'));
     for (final language in [

@@ -377,11 +377,7 @@ class WhatsAppTabBar extends StatelessWidget {
         child: Icon(
           getIconForCategory(config.categoryViewConfig.categoryIcons, category),
           size: 20,
-          semanticLabel: getLabelForCategory(
-            context,
-            config.categoryViewConfig.categoryLabels,
-            category,
-          ),
+          semanticLabel: getLabelForCategory(context, config, category),
         ),
       ),
     );

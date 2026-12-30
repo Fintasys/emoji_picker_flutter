@@ -2,8 +2,9 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 
 /// Class used to define the label screen readers announce for each [Category]
 ///
-/// Labels that are null use a default text in the language of the app, or in
-/// English if the package has no translation for it.
+/// Labels that are null use a default text in the language of [Config.locale],
+/// or of the app if that is English. If the package has no translation for the
+/// language, the text is in English.
 class CategoryLabels {
   /// Constructor
   const CategoryLabels({
