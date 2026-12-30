@@ -50,6 +50,30 @@ IconData getIconForCategory(CategoryIcons categoryIcons, Category category) {
   }
 }
 
+/// Returns the label for the category
+String getLabelForCategory(CategoryLabels categoryLabels, Category category) {
+  switch (category) {
+    case Category.RECENT:
+      return categoryLabels.recent;
+    case Category.SMILEYS:
+      return categoryLabels.smileys;
+    case Category.ANIMALS:
+      return categoryLabels.animals;
+    case Category.FOODS:
+      return categoryLabels.foods;
+    case Category.TRAVEL:
+      return categoryLabels.travel;
+    case Category.ACTIVITIES:
+      return categoryLabels.activities;
+    case Category.OBJECTS:
+      return categoryLabels.objects;
+    case Category.SYMBOLS:
+      return categoryLabels.symbols;
+    case Category.FLAGS:
+      return categoryLabels.flags;
+  }
+}
+
 /// Template class for custom implementation
 /// Inhert this class to create your own category view state
 class CategoryViewState<T extends CategoryView> extends State<T>

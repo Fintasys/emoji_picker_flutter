@@ -25,6 +25,7 @@ class CategoryViewConfig {
     this.backspaceColor = Colors.blue,
     this.dividerColor,
     this.categoryIcons = const CategoryIcons(),
+    this.categoryLabels = const CategoryLabels(),
     this.customCategoryView,
   });
 
@@ -65,6 +66,9 @@ class CategoryViewConfig {
   /// Determines the icon to display for each [Category]
   final CategoryIcons categoryIcons;
 
+  /// Labels screen readers announce for each [Category]
+  final CategoryLabels categoryLabels;
+
   /// Custom search bar
   /// Hot reload is not supported
   final CategoryViewBuilder? customCategoryView;
@@ -83,7 +87,8 @@ class CategoryViewConfig {
         other.iconColorSelected == iconColorSelected &&
         other.backspaceColor == backspaceColor &&
         other.dividerColor == dividerColor &&
-        other.categoryIcons == categoryIcons;
+        other.categoryIcons == categoryIcons &&
+        other.categoryLabels == categoryLabels;
   }
 
   @override
@@ -99,5 +104,6 @@ class CategoryViewConfig {
       iconColorSelected.hashCode ^
       backspaceColor.hashCode ^
       dividerColor.hashCode ^
-      categoryIcons.hashCode;
+      categoryIcons.hashCode ^
+      categoryLabels.hashCode;
 }

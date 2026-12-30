@@ -1,3 +1,7 @@
+## Unreleased
+
+- Add labels for screen readers to the search, backspace and back buttons and to the category tabs. They default to English and can be localized with `Config.searchButtonTooltip`, `Config.backspaceButtonLabel`, `SearchViewConfig.backButtonTooltip` and `CategoryViewConfig.categoryLabels` ([#298](https://github.com/Fintasys/emoji_picker_flutter/issues/298)) (Thx to @nogringo)
+
 ## 5.0.1
 
 - Android: fix build failure (`cannot find symbol EmojiPickerFlutterPlugin` in `GeneratedPluginRegistrant.java`) in apps that set `android.builtInKotlin=false`, which `flutter create` writes on Flutter 3.50. The plugin no longer sets `android.builtInKotlin=true` in its own `gradle.properties`, so it follows the app's setting ([#294](https://github.com/Fintasys/emoji_picker_flutter/issues/294)) (Thx to @ewankirk)

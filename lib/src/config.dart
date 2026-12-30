@@ -15,6 +15,8 @@ class Config {
     this.emojiTextStyle,
     this.customBackspaceIcon,
     this.customSearchIcon,
+    this.backspaceButtonLabel = 'Backspace',
+    this.searchButtonTooltip = 'Search',
     this.viewOrderConfig = const ViewOrderConfig(),
     this.emojiViewConfig = const EmojiViewConfig(),
     this.skinToneConfig = const SkinToneConfig(),
@@ -64,6 +66,14 @@ class Config {
   /// Custom search icon
   final Icon? customSearchIcon;
 
+  /// Label screen readers announce for the backspace button.
+  ///
+  /// Not used if [customBackspaceIcon] has its own [Icon.semanticLabel].
+  final String? backspaceButtonLabel;
+
+  /// Tooltip of the search button, also announced by screen readers
+  final String? searchButtonTooltip;
+
   /// Config the order of the views displayed in the UI
   /// (category bar, emoji view, search bar)
   final ViewOrderConfig viewOrderConfig;
@@ -94,6 +104,8 @@ class Config {
         other.emojiTextStyle == emojiTextStyle &&
         other.customBackspaceIcon == customBackspaceIcon &&
         other.customSearchIcon == customSearchIcon &&
+        other.backspaceButtonLabel == backspaceButtonLabel &&
+        other.searchButtonTooltip == searchButtonTooltip &&
         other.emojiViewConfig == emojiViewConfig &&
         other.skinToneConfig == skinToneConfig &&
         other.bottomActionBarConfig == bottomActionBarConfig &&
@@ -110,6 +122,8 @@ class Config {
       (emojiTextStyle?.hashCode ?? 0) ^
       customBackspaceIcon.hashCode ^
       customSearchIcon.hashCode ^
+      backspaceButtonLabel.hashCode ^
+      searchButtonTooltip.hashCode ^
       categoryViewConfig.hashCode ^
       emojiViewConfig.hashCode ^
       skinToneConfig.hashCode ^

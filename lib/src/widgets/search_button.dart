@@ -24,6 +24,7 @@ class SearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: showSearchView,
+      tooltip: config.searchButtonTooltip,
       icon:
           config.customSearchIcon ?? Icon(Icons.search, color: buttonIconColor),
     );

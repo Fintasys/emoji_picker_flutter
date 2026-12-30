@@ -35,16 +35,23 @@ class _BackspaceButtonState extends State<BackspaceButton> {
 
   @override
   Widget build(BuildContext context) {
+    final customIcon = widget.config.customBackspaceIcon;
     return Material(
       type: MaterialType.transparency,
       child: GestureDetector(
+        // The IconButton already provides the semantics node of the button
+        excludeFromSemantics: true,
         onLongPressStart: (_) => _startOnBackspacePressedCallback(),
         onLongPressEnd: (_) => _stopOnBackspacePressedCallback(),
         child: IconButton(
           padding: const EdgeInsets.only(bottom: 2),
-          icon:
-              widget.config.customBackspaceIcon ??
-              Icon(Icons.backspace, color: widget.iconColor),
+          // Not a tooltip, it would take the long press that keeps deleting
+          icon: Semantics(
+            label: customIcon?.semanticLabel == null
+                ? widget.config.backspaceButtonLabel
+                : null,
+            child: customIcon ?? Icon(Icons.backspace, color: widget.iconColor),
+          ),
           onPressed: () {
             widget.onBackspacePressed?.call();
           },

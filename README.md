@@ -97,6 +97,8 @@ All examples can be found [here](https://github.com/Fintasys/emoji_picker_flutte
 | emojiTextStyle             | Text style to apply to individual emoji icons. Can be used to define custom emoji font either with GoogleFonts library or bundled with the app. | null                          |
 | customBackspaceIcon        | Custom Icon for Backspace button                                                                                                                | null                          |
 | customSearchIcon           | Custom Icon for Search button                                                                                                                   | null                          |
+| backspaceButtonLabel       | Label screen readers announce for the Backspace button                                                                                          | 'Backspace'                   |
+| searchButtonTooltip        | Tooltip of the Search button, also announced by screen readers                                                                                  | 'Search'                      |
 | emojiViewConfig            | Emoji view config                                                                                                                               | const EmojiViewConfig()       |
 | skinToneConfig             | Skin tone config                                                                                                                                | const SkinToneConfig          |
 | categoryViewConfig         | Category view config                                                                                                                            | const CategoryViewConfig      |
@@ -157,6 +159,7 @@ SkinToneConfig(
 | iconColorSelected        | The color of the category icon when selected                                                               | Colors.blue                 |
 | backspaceColor           | The color of the backspace icon button                                                                     | Colors.blue                 |
 | categoryIcons            | Determines the icon to display for each Category. You can change icons by setting them in the constructor. | CategoryIcons()             |
+| categoryLabels           | Labels screen readers announce for each Category                                                           | CategoryLabels()            |
 | customCategoryView       | Customize the category widget                                                                              | null                        |
 
 ## Bottom Action Bar Config
@@ -173,13 +176,14 @@ SkinToneConfig(
 
 ## Search View Config
 
-| property         | description                           | default                 |
-| ---------------- | ------------------------------------- | ----------------------- |
-| backgroundColor  | Background color of search view       | const Color(0xFFEBEFF2) |
-| buttonColor      | Fill color of hide search view button | Colors.transparent      |
-| buttonIconColor  | Icon color of hide search view button | Colors.black26          |
-| hintText         | Custom hint text                      | 'Search'                |
-| customSearchView | Customize search view widget          | null                    |
+| property          | description                           | default                 |
+| ----------------- | ------------------------------------- | ----------------------- |
+| backgroundColor   | Background color of search view       | const Color(0xFFEBEFF2) |
+| buttonColor       | Fill color of hide search view button | Colors.transparent      |
+| buttonIconColor   | Icon color of hide search view button | Colors.black26          |
+| hintText          | Custom hint text                      | 'Search'                |
+| backButtonTooltip | Tooltip of hide search view button    | 'Back'                  |
+| customSearchView  | Customize search view widget          | null                    |
 
 ## Backspace-Button
 
@@ -295,6 +299,28 @@ To bundle a new language with the package, also add it to the `locales` list in 
 Feel free to create an issue if you think a specific language should be supported by default.
 
 If you prefer to use the old EmojiSet (version 3 and below), you can return `defaultEmojiSet`.
+
+### Labels for screen readers
+
+The buttons and category tabs have English labels by default. They don't follow `locale`, so provide your own texts to localize them:
+
+```dart
+Config(
+  backspaceButtonLabel: 'Löschen',
+  searchButtonTooltip: 'Suchen',
+  categoryViewConfig: const CategoryViewConfig(
+    categoryLabels: CategoryLabels(
+      recent: 'Zuletzt verwendet',
+      smileys: 'Smileys & Personen',
+      // ...
+    ),
+  ),
+  searchViewConfig: const SearchViewConfig(
+    hintText: 'Suchen',
+    backButtonTooltip: 'Zurück',
+  ),
+)
+```
 
 ## EmojiPickerController
 

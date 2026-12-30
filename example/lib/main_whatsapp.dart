@@ -379,6 +379,10 @@ class WhatsAppTabBar extends StatelessWidget {
         child: Icon(
           getIconForCategory(config.categoryViewConfig.categoryIcons, category),
           size: 20,
+          semanticLabel: getLabelForCategory(
+            config.categoryViewConfig.categoryLabels,
+            category,
+          ),
         ),
       ),
     );
@@ -430,6 +434,7 @@ class WhatsAppSearchViewState extends SearchViewState {
                   IconButton(
                     onPressed: widget.showEmojiView,
                     color: widget.config.searchViewConfig.buttonIconColor,
+                    tooltip: widget.config.searchViewConfig.backButtonTooltip,
                     icon: const Icon(Icons.arrow_back, size: 20.0),
                   ),
                   Expanded(
