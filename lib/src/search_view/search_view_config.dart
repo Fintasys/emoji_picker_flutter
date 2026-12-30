@@ -17,7 +17,7 @@ class SearchViewConfig {
     this.inputTextStyle,
     this.hintText = 'Search',
     this.hintTextStyle,
-    this.backButtonTooltip = 'Back',
+    this.backButtonTooltip,
     this.customSearchView,
     this.includeEnglishKeywords = false,
   });
@@ -37,7 +37,10 @@ class SearchViewConfig {
   /// Custom hint text style
   final TextStyle? hintTextStyle;
 
-  /// Tooltip of the hide search view button, also announced by screen readers
+  /// Tooltip of the hide search view button, also announced by screen readers.
+  ///
+  /// If null, [MaterialLocalizations.backButtonTooltip] is used. Set it to an
+  /// empty string to remove the tooltip.
   final String? backButtonTooltip;
 
   /// Search English keywords alongside the selected locale's keywords.

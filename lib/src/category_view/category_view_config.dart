@@ -66,7 +66,8 @@ class CategoryViewConfig {
   /// Determines the icon to display for each [Category]
   final CategoryIcons categoryIcons;
 
-  /// Labels screen readers announce for each [Category]
+  /// Labels screen readers announce for each [Category]. Defaults to the
+  /// language of the app.
   final CategoryLabels categoryLabels;
 
   /// Custom search bar

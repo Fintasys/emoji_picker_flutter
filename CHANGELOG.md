@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Add labels for screen readers to the search, backspace and back buttons and to the category tabs. They default to English and can be localized with `Config.searchButtonTooltip`, `Config.backspaceButtonLabel`, `SearchViewConfig.backButtonTooltip` and `CategoryViewConfig.categoryLabels` ([#298](https://github.com/Fintasys/emoji_picker_flutter/issues/298)) (Thx to @nogringo)
+- Add labels for screen readers to the search, backspace and back buttons and to the category tabs. They follow the language of the app and can be customized with `Config.searchButtonTooltip`, `Config.backspaceButtonLabel`, `SearchViewConfig.backButtonTooltip` and `CategoryViewConfig.categoryLabels` ([#298](https://github.com/Fintasys/emoji_picker_flutter/issues/298)) (Thx to @nogringo)
 
 ## 5.0.1
 

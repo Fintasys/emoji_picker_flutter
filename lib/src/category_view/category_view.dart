@@ -1,4 +1,5 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:emoji_picker_flutter/src/category_view/default_category_labels.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Template class for custom implementation
@@ -50,28 +51,26 @@ IconData getIconForCategory(CategoryIcons categoryIcons, Category category) {
   }
 }
 
-/// Returns the label for the category
-String getLabelForCategory(CategoryLabels categoryLabels, Category category) {
-  switch (category) {
-    case Category.RECENT:
-      return categoryLabels.recent;
-    case Category.SMILEYS:
-      return categoryLabels.smileys;
-    case Category.ANIMALS:
-      return categoryLabels.animals;
-    case Category.FOODS:
-      return categoryLabels.foods;
-    case Category.TRAVEL:
-      return categoryLabels.travel;
-    case Category.ACTIVITIES:
-      return categoryLabels.activities;
-    case Category.OBJECTS:
-      return categoryLabels.objects;
-    case Category.SYMBOLS:
-      return categoryLabels.symbols;
-    case Category.FLAGS:
-      return categoryLabels.flags;
-  }
+/// Returns the label for the category, in the language of the app if
+/// [categoryLabels] doesn't define it
+String getLabelForCategory(
+  BuildContext context,
+  CategoryLabels categoryLabels,
+  Category category,
+) {
+  final label = switch (category) {
+    Category.RECENT => categoryLabels.recent,
+    Category.SMILEYS => categoryLabels.smileys,
+    Category.ANIMALS => categoryLabels.animals,
+    Category.FOODS => categoryLabels.foods,
+    Category.ACTIVITIES => categoryLabels.activities,
+    Category.TRAVEL => categoryLabels.travel,
+    Category.OBJECTS => categoryLabels.objects,
+    Category.SYMBOLS => categoryLabels.symbols,
+    Category.FLAGS => categoryLabels.flags,
+  };
+  return label ??
+      getDefaultCategoryLabels(Localizations.maybeLocaleOf(context))[category]!;
 }
 
 /// Template class for custom implementation

@@ -1,4 +1,5 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:emoji_picker_flutter/src/widgets/material_localizations_or_default.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Search Button Widget
@@ -24,7 +25,9 @@ class SearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: showSearchView,
-      tooltip: config.searchButtonTooltip,
+      tooltip:
+          config.searchButtonTooltip ??
+          materialLocalizationsOrDefault(context).searchFieldLabel,
       icon:
           config.customSearchIcon ?? Icon(Icons.search, color: buttonIconColor),
     );

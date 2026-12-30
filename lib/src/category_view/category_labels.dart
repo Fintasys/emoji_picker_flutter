@@ -2,47 +2,48 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 
 /// Class used to define the label screen readers announce for each [Category]
 ///
-/// The labels default to English. Provide your own to localize them.
+/// Labels that are null use a default text in the language of the app, or in
+/// English if the package has no translation for it.
 class CategoryLabels {
   /// Constructor
   const CategoryLabels({
-    this.recent = 'Recent',
-    this.smileys = 'Smileys & People',
-    this.animals = 'Animals & Nature',
-    this.foods = 'Food & Drink',
-    this.activities = 'Activities',
-    this.travel = 'Travel & Places',
-    this.objects = 'Objects',
-    this.symbols = 'Symbols',
-    this.flags = 'Flags',
+    this.recent,
+    this.smileys,
+    this.animals,
+    this.foods,
+    this.activities,
+    this.travel,
+    this.objects,
+    this.symbols,
+    this.flags,
   });
 
   /// Label for [Category.RECENT]
-  final String recent;
+  final String? recent;
 
   /// Label for [Category.SMILEYS]
-  final String smileys;
+  final String? smileys;
 
   /// Label for [Category.ANIMALS]
-  final String animals;
+  final String? animals;
 
   /// Label for [Category.FOODS]
-  final String foods;
+  final String? foods;
 
   /// Label for [Category.ACTIVITIES]
-  final String activities;
+  final String? activities;
 
   /// Label for [Category.TRAVEL]
-  final String travel;
+  final String? travel;
 
   /// Label for [Category.OBJECTS]
-  final String objects;
+  final String? objects;
 
   /// Label for [Category.SYMBOLS]
-  final String symbols;
+  final String? symbols;
 
   /// Label for [Category.FLAGS]
-  final String flags;
+  final String? flags;
 
   @override
   bool operator ==(other) {

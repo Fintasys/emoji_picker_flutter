@@ -15,8 +15,8 @@ class Config {
     this.emojiTextStyle,
     this.customBackspaceIcon,
     this.customSearchIcon,
-    this.backspaceButtonLabel = 'Backspace',
-    this.searchButtonTooltip = 'Search',
+    this.backspaceButtonLabel,
+    this.searchButtonTooltip,
     this.viewOrderConfig = const ViewOrderConfig(),
     this.emojiViewConfig = const EmojiViewConfig(),
     this.skinToneConfig = const SkinToneConfig(),
@@ -68,10 +68,14 @@ class Config {
 
   /// Label screen readers announce for the backspace button.
   ///
+  /// If null, [MaterialLocalizations.deleteButtonTooltip] is used.
   /// Not used if [customBackspaceIcon] has its own [Icon.semanticLabel].
   final String? backspaceButtonLabel;
 
-  /// Tooltip of the search button, also announced by screen readers
+  /// Tooltip of the search button, also announced by screen readers.
+  ///
+  /// If null, [MaterialLocalizations.searchFieldLabel] is used. Set it to an
+  /// empty string to remove the tooltip.
   final String? searchButtonTooltip;
 
   /// Config the order of the views displayed in the UI

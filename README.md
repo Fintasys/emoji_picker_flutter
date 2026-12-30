@@ -97,8 +97,8 @@ All examples can be found [here](https://github.com/Fintasys/emoji_picker_flutte
 | emojiTextStyle             | Text style to apply to individual emoji icons. Can be used to define custom emoji font either with GoogleFonts library or bundled with the app. | null                          |
 | customBackspaceIcon        | Custom Icon for Backspace button                                                                                                                | null                          |
 | customSearchIcon           | Custom Icon for Search button                                                                                                                   | null                          |
-| backspaceButtonLabel       | Label screen readers announce for the Backspace button                                                                                          | 'Backspace'                   |
-| searchButtonTooltip        | Tooltip of the Search button, also announced by screen readers                                                                                  | 'Search'                      |
+| backspaceButtonLabel       | Label screen readers announce for the Backspace button                                                                                          | null (app language)           |
+| searchButtonTooltip        | Tooltip of the Search button, also announced by screen readers                                                                                  | null (app language)           |
 | emojiViewConfig            | Emoji view config                                                                                                                               | const EmojiViewConfig()       |
 | skinToneConfig             | Skin tone config                                                                                                                                | const SkinToneConfig          |
 | categoryViewConfig         | Category view config                                                                                                                            | const CategoryViewConfig      |
@@ -182,7 +182,7 @@ SkinToneConfig(
 | buttonColor       | Fill color of hide search view button | Colors.transparent      |
 | buttonIconColor   | Icon color of hide search view button | Colors.black26          |
 | hintText          | Custom hint text                      | 'Search'                |
-| backButtonTooltip | Tooltip of hide search view button    | 'Back'                  |
+| backButtonTooltip | Tooltip of hide search view button    | null (app language)     |
 | customSearchView  | Customize search view widget          | null                    |
 
 ## Backspace-Button
@@ -302,22 +302,22 @@ If you prefer to use the old EmojiSet (version 3 and below), you can return `def
 
 ### Labels for screen readers
 
-The buttons and category tabs have English labels by default. They don't follow `locale`, so provide your own texts to localize them:
+The buttons and category tabs have labels in the language of your app. They follow the app's locale, not `Config.locale`:
+
+- Buttons use the texts of `MaterialLocalizations`. Add `GlobalMaterialLocalizations.delegates` from `material_ui` and your `supportedLocales` to your `MaterialApp` to get them translated.
+- Category tabs are translated to all languages listed above, and use English for any other language.
+
+You can replace each text. Set a tooltip to an empty string to remove it:
 
 ```dart
 Config(
-  backspaceButtonLabel: 'Löschen',
-  searchButtonTooltip: 'Suchen',
+  backspaceButtonLabel: 'Remove last emoji',
+  searchButtonTooltip: 'Search emoji',
   categoryViewConfig: const CategoryViewConfig(
-    categoryLabels: CategoryLabels(
-      recent: 'Zuletzt verwendet',
-      smileys: 'Smileys & Personen',
-      // ...
-    ),
+    categoryLabels: CategoryLabels(smileys: 'Faces'),
   ),
   searchViewConfig: const SearchViewConfig(
-    hintText: 'Suchen',
-    backButtonTooltip: 'Zurück',
+    backButtonTooltip: 'Back to all emoji',
   ),
 )
 ```

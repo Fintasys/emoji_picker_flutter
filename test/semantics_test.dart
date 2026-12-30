@@ -1,4 +1,5 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:emoji_picker_flutter/src/category_view/default_category_labels.dart';
 import 'package:emoji_picker_flutter/src/emoji_picker_internal_utils.dart';
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter_test/flutter_test.dart';
@@ -14,10 +15,14 @@ void main() {
   Future<void> pumpPicker(
     WidgetTester tester, {
     Config config = const Config(),
+    Locale? locale,
     VoidCallback? onBackspacePressed,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: locale,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: kMaterialSupportedLanguages.map(Locale.new),
         home: Scaffold(
           body: EmojiPicker(
             config: config,
@@ -37,7 +42,7 @@ void main() {
     expect(find.byTooltip('Search'), findsOneWidget);
     expect(
       tester.getSemantics(find.byIcon(Icons.backspace)),
-      isSemantics(label: 'Backspace', isButton: true, hasTapAction: true),
+      isSemantics(label: 'Delete', isButton: true, hasTapAction: true),
     );
     for (final label in [
       'Recent',
@@ -61,19 +66,9 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('labels can be customized', (tester) async {
+  testWidgets('labels follow the language of the app', (tester) async {
     final handle = tester.ensureSemantics();
-    await pumpPicker(
-      tester,
-      config: const Config(
-        backspaceButtonLabel: 'Löschen',
-        searchButtonTooltip: 'Suchen',
-        categoryViewConfig: CategoryViewConfig(
-          categoryLabels: CategoryLabels(flags: 'Flaggen'),
-        ),
-        searchViewConfig: SearchViewConfig(backButtonTooltip: 'Zurück'),
-      ),
-    );
+    await pumpPicker(tester, locale: const Locale('de'));
 
     expect(find.bySemanticsLabel('Löschen'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('^Flaggen\n')), findsOneWidget);
@@ -82,6 +77,70 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byTooltip('Zurück'), findsOneWidget);
+    handle.dispose();
+  });
+
+  test('every bundled language has a label for each category', () {
+    final english = getDefaultCategoryLabels(const Locale('en'));
+    for (final language in [
+      'da',
+      'de',
+      'en',
+      'es',
+      'fi',
+      'fr',
+      'hi',
+      'is',
+      'it',
+      'ja',
+      'ko',
+      'nb',
+      'nl',
+      'nn',
+      'pl',
+      'pt',
+      'ru',
+      'sv',
+      'zh',
+    ]) {
+      final labels = getDefaultCategoryLabels(Locale(language));
+      expect(labels.keys, containsAll(Category.values), reason: language);
+      if (language != 'en') {
+        expect(labels, isNot(same(english)), reason: language);
+      }
+    }
+    expect(
+      getDefaultCategoryLabels(const Locale('no')),
+      same(getDefaultCategoryLabels(const Locale('nb'))),
+    );
+    expect(getDefaultCategoryLabels(const Locale('xx')), same(english));
+    expect(getDefaultCategoryLabels(null), same(english));
+  });
+
+  testWidgets('labels can be customized', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpPicker(
+      tester,
+      config: const Config(
+        backspaceButtonLabel: 'Remove',
+        searchButtonTooltip: 'Find',
+        categoryViewConfig: CategoryViewConfig(
+          categoryLabels: CategoryLabels(flags: 'Countries'),
+        ),
+        searchViewConfig: SearchViewConfig(backButtonTooltip: ''),
+      ),
+    );
+
+    expect(find.bySemanticsLabel('Remove'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Countries\n')), findsOneWidget);
+    // Labels that are not set keep their default
+    expect(find.bySemanticsLabel(RegExp('^Objects\n')), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Find'));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+    expect(find.byTooltip('Back'), findsNothing);
     handle.dispose();
   });
 
