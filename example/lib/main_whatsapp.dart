@@ -364,21 +364,20 @@ class WhatsAppTabBar extends StatelessWidget {
         tabs: categoryEmojis
             .asMap()
             .entries
-            .map<Widget>(
-              (item) => _buildCategory(item.key, item.value.category),
-            )
+            .map<Widget>((item) => _buildCategory(context, item.value.category))
             .toList(),
       ),
     );
   }
 
-  Widget _buildCategory(int index, Category category) {
+  Widget _buildCategory(BuildContext context, Category category) {
     return Tab(
       child: Padding(
         padding: const EdgeInsets.all(6.0),
         child: Icon(
           getIconForCategory(config.categoryViewConfig.categoryIcons, category),
           size: 20,
+          semanticLabel: getLabelForCategory(context, config, category),
         ),
       ),
     );
@@ -430,6 +429,9 @@ class WhatsAppSearchViewState extends SearchViewState {
                   IconButton(
                     onPressed: widget.showEmojiView,
                     color: widget.config.searchViewConfig.buttonIconColor,
+                    tooltip:
+                        widget.config.searchViewConfig.backButtonTooltip ??
+                        MaterialLocalizations.of(context).backButtonTooltip,
                     icon: const Icon(Icons.arrow_back, size: 20.0),
                   ),
                   Expanded(

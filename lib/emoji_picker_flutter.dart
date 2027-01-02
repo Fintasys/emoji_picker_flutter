@@ -10,6 +10,7 @@ export 'package:emoji_picker_flutter/src/category_view/category_emoji.dart';
 export 'package:emoji_picker_flutter/src/category_view/category_extra_tab.dart';
 export 'package:emoji_picker_flutter/src/category_view/category_icon.dart';
 export 'package:emoji_picker_flutter/src/category_view/category_icons.dart';
+export 'package:emoji_picker_flutter/src/category_view/category_labels.dart';
 export 'package:emoji_picker_flutter/src/category_view/category_view.dart';
 export 'package:emoji_picker_flutter/src/category_view/category_view_config.dart';
 export 'package:emoji_picker_flutter/src/category_view/default_category_tab_bar.dart';

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:emoji_picker_flutter/src/widgets/material_localizations_or_default.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Backspace Button Widget
@@ -35,16 +36,25 @@ class _BackspaceButtonState extends State<BackspaceButton> {
 
   @override
   Widget build(BuildContext context) {
+    final customIcon = widget.config.customBackspaceIcon;
     return Material(
       type: MaterialType.transparency,
       child: GestureDetector(
+        // The IconButton already provides the semantics node of the button
+        excludeFromSemantics: true,
         onLongPressStart: (_) => _startOnBackspacePressedCallback(),
         onLongPressEnd: (_) => _stopOnBackspacePressedCallback(),
         child: IconButton(
           padding: const EdgeInsets.only(bottom: 2),
-          icon:
-              widget.config.customBackspaceIcon ??
-              Icon(Icons.backspace, color: widget.iconColor),
+          // Not a tooltip, it would take the long press that keeps deleting
+          icon: Semantics(
+            label: customIcon?.semanticLabel == null
+                ? widget.config.backspaceButtonLabel ??
+                      materialLocalizationsOrDefault(context)
+                          .deleteButtonTooltip
+                : null,
+            child: customIcon ?? Icon(Icons.backspace, color: widget.iconColor),
+          ),
           onPressed: () {
             widget.onBackspacePressed?.call();
           },

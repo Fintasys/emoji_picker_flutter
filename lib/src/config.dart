@@ -11,17 +11,20 @@ class Config {
     this.height = 256,
     this.checkPlatformCompatibility = true,
     this.emojiSet = getEnglishEmojiSet,
-    this.locale = const Locale('en'),
+    Locale? locale,
     this.emojiTextStyle,
     this.customBackspaceIcon,
     this.customSearchIcon,
+    this.backspaceButtonLabel,
+    this.searchButtonTooltip,
     this.viewOrderConfig = const ViewOrderConfig(),
     this.emojiViewConfig = const EmojiViewConfig(),
     this.skinToneConfig = const SkinToneConfig(),
     this.categoryViewConfig = const CategoryViewConfig(),
     this.bottomActionBarConfig = const BottomActionBarConfig(),
     this.searchViewConfig = const SearchViewConfig(),
-  });
+  }) : locale = locale ?? const Locale('en'),
+       isLocaleSet = locale != null;
 
   /// Max Height of the Emoji's view
   /// If explicitly set to null, the emoji view will not be constrained by
@@ -42,11 +45,19 @@ class Config {
   final List<CategoryEmoji> Function(Locale locale)? emojiSet;
 
   /// Locale passed to [emojiSet] to choose the language of the emoji set,
-  /// which affects the emoji search results.
+  /// which affects the emoji search results. Defaults to English.
   ///
-  /// Has no effect with the default [getEnglishEmojiSet]. Pass
+  /// Has no effect on the emoji set with the default [getEnglishEmojiSet]. Pass
   /// [getEmojiSetFromAllLocales] or your own function to use it.
+  ///
+  /// If set, it is also the language of the default
+  /// [CategoryViewConfig.categoryLabels]. Otherwise they use the language of
+  /// the app.
   final Locale locale;
+
+  /// Whether [locale] was passed to the constructor, as opposed to being the
+  /// default
+  final bool isLocaleSet;
 
   /// Custom emoji text style to apply to emoji characters in the grid
   ///
@@ -63,6 +74,18 @@ class Config {
 
   /// Custom search icon
   final Icon? customSearchIcon;
+
+  /// Label screen readers announce for the backspace button.
+  ///
+  /// If null, [MaterialLocalizations.deleteButtonTooltip] is used.
+  /// Not used if [customBackspaceIcon] has its own [Icon.semanticLabel].
+  final String? backspaceButtonLabel;
+
+  /// Tooltip of the search button, also announced by screen readers.
+  ///
+  /// If null, [MaterialLocalizations.searchFieldLabel] is used. Set it to an
+  /// empty string to remove the tooltip.
+  final String? searchButtonTooltip;
 
   /// Config the order of the views displayed in the UI
   /// (category bar, emoji view, search bar)
@@ -91,9 +114,12 @@ class Config {
         other.checkPlatformCompatibility == checkPlatformCompatibility &&
         other.emojiSet == emojiSet &&
         other.locale == locale &&
+        other.isLocaleSet == isLocaleSet &&
         other.emojiTextStyle == emojiTextStyle &&
         other.customBackspaceIcon == customBackspaceIcon &&
         other.customSearchIcon == customSearchIcon &&
+        other.backspaceButtonLabel == backspaceButtonLabel &&
+        other.searchButtonTooltip == searchButtonTooltip &&
         other.emojiViewConfig == emojiViewConfig &&
         other.skinToneConfig == skinToneConfig &&
         other.bottomActionBarConfig == bottomActionBarConfig &&
@@ -107,9 +133,12 @@ class Config {
       checkPlatformCompatibility.hashCode ^
       emojiSet.hashCode ^
       locale.hashCode ^
+      isLocaleSet.hashCode ^
       (emojiTextStyle?.hashCode ?? 0) ^
       customBackspaceIcon.hashCode ^
       customSearchIcon.hashCode ^
+      backspaceButtonLabel.hashCode ^
+      searchButtonTooltip.hashCode ^
       categoryViewConfig.hashCode ^
       emojiViewConfig.hashCode ^
       skinToneConfig.hashCode ^

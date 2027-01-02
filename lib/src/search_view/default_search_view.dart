@@ -58,6 +58,9 @@ class DefaultSearchViewState extends SearchViewState {
                       widget.showEmojiView();
                     },
                     color: widget.config.searchViewConfig.buttonIconColor,
+                    tooltip:
+                        widget.config.searchViewConfig.backButtonTooltip ??
+                        MaterialLocalizations.of(context).backButtonTooltip,
                     icon: const Icon(Icons.arrow_back),
                   ),
                   Expanded(

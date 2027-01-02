@@ -47,17 +47,18 @@ class DefaultCategoryTabBar extends StatelessWidget {
             .asMap()
             .entries
             .map<Widget>(
-              (item) => _buildCategoryTab(item.key, item.value.category),
+              (item) => _buildCategoryTab(context, item.value.category),
             )
             .toList(),
       ),
     );
   }
 
-  Widget _buildCategoryTab(int index, Category category) {
+  Widget _buildCategoryTab(BuildContext context, Category category) {
     return Tab(
       icon: Icon(
         getIconForCategory(config.categoryViewConfig.categoryIcons, category),
+        semanticLabel: getLabelForCategory(context, config, category),
       ),
     );
   }
